@@ -5,8 +5,8 @@
 -- You can also run it manually in MySQL Workbench to reset data.
 -- =============================================================
 
-CREATE DATABASE IF NOT EXISTS medilink_db;
-USE medilink_db;
+CREATE DATABASE IF NOT EXISTS carebridge_db;
+USE carebridge_db;
 
 DROP TABLE IF EXISTS work_request;
 DROP TABLE IF EXISTS patient;
