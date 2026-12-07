@@ -1,4 +1,4 @@
-package com.medilink.db;
+package com.carebridge.db;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -10,10 +10,10 @@ import java.sql.SQLException;
  */
 public final class DBConnection {
 
-    private static final String URL = env("MEDILINK_DB_URL",
+    private static final String URL = env("CAREBRIDGE_DB_URL",
             "jdbc:mysql://localhost:3307/carebridge_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
-    private static final String USER = env("MEDILINK_DB_USER", "carebridge");
-    private static final String PASSWORD = env("MEDILINK_DB_PASSWORD", "carebridge123");
+    private static final String USER = env("CAREBRIDGE_DB_USER", "carebridge");
+    private static final String PASSWORD = env("CAREBRIDGE_DB_PASSWORD", "carebridge123");
 
     private DBConnection() {
     }

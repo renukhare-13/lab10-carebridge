@@ -1,5 +1,5 @@
 -- =============================================================
--- MediLink: Hospital & Lab Network
+-- CareBridge: Hospital & Lab Network
 -- Database schema + sample data (MySQL 8)
 -- Runs automatically the first time the Docker container starts.
 -- You can also run it manually in MySQL Workbench to reset data.
