@@ -11,9 +11,9 @@ import java.sql.SQLException;
 public final class DBConnection {
 
     private static final String URL = env("MEDILINK_DB_URL",
-            "jdbc:mysql://localhost:3307/medilink_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
-    private static final String USER = env("MEDILINK_DB_USER", "medilink");
-    private static final String PASSWORD = env("MEDILINK_DB_PASSWORD", "medilink123");
+            "jdbc:mysql://localhost:3307/carebridge_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
+    private static final String USER = env("MEDILINK_DB_USER", "carebridge");
+    private static final String PASSWORD = env("MEDILINK_DB_PASSWORD", "carebridge123");
 
     private DBConnection() {
     }

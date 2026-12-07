@@ -1,18 +1,18 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: medilink-mysql
+    container_name: carebridge-mysql
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: medilink_db
-      MYSQL_USER: medilink
-      MYSQL_PASSWORD: medilink123
+      MYSQL_DATABASE: carebridge_db
+      MYSQL_USER: carebridge
+      MYSQL_PASSWORD: carebridge123
     ports:
       - "3307:3306"   # host port 3307 avoids clashing with a locally installed MySQL
     volumes:
-      - medilink-data:/var/lib/mysql
+      - carebridge-data:/var/lib/mysql
       - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
 
 volumes:
-  medilink-data:
+  carebridge-data:
