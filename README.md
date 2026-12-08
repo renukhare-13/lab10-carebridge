@@ -1,4 +1,4 @@
-# MediLink: Hospital & Lab Network
+# Carebridge: Hospital & Lab Network
 
 Java Swing application that connects a hospital and diagnostic labs through tracked work requests
 (patient assignments, lab test orders, test results and equipment requests).
