@@ -1,0 +1,209 @@
+@startuml CareBridge_ClassDiagram
+title CareBridge - Class Diagram
+
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor White
+  BorderColor #1F2D2E
+  ArrowColor #4A5A5B
+}
+hide empty members
+
+package "model" {
+
+  class EcoSystem <<Singleton>> {
+    - {static} INSTANCE : EcoSystem
+    - enterprises : List<Enterprise>
+    + {static} getInstance() : EcoSystem
+    + load() : void
+    + getEnterprises() : List<Enterprise>
+    + getEnterprisesByType(type : EnterpriseType) : List<Enterprise>
+    + getEnterpriseById(id : int) : Enterprise
+  }
+
+  abstract class Enterprise {
+    - id : int
+    - name : String
+    - address : String
+    - organizations : List<Organization>
+    + {abstract} getType() : EnterpriseType
+    + {static} create(id, name, type, address) : Enterprise
+    + getOrganizationFor(role : RoleType) : Organization
+  }
+  class Hospital
+  class Lab
+
+  abstract class Organization {
+    - name : String
+    + {abstract} getSupportedRoles() : List<RoleType>
+    + supports(role : RoleType) : boolean
+  }
+  class AdministrationOrganization {
+    - adminRole : RoleType
+  }
+  class DoctorOrganization
+  class LabTestingOrganization
+
+  abstract class Role {
+    + {abstract} getType() : RoleType
+    + {abstract} createWorkArea(account, enterprise) : JPanel
+    + isAdmin() : boolean
+    + {static} of(type : RoleType) : Role
+  }
+  class HospitalAdminRole
+  class DoctorRole
+  class LabAdminRole
+  class LabTechnicianRole
+
+  class UserAccount {
+    - id : int
+    - username : String
+    - passwordHash : String
+    - fullName : String
+    - email : String
+    - role : Role
+    - enterpriseId : int
+    + getRoleType() : RoleType
+  }
+
+  class Patient {
+    - id : int
+    - fullName : String
+    - age : int
+    - gender : String
+    - phone : String
+    - doctorId : Integer
+    - hospitalId : int
+  }
+
+  abstract class WorkRequest {
+    - id : int
+    - status : RequestStatus
+    - senderId : int
+    - receiverId : Integer
+    - receiverEnterpriseId : int
+    - receiverRole : RoleType
+    - patientId : Integer
+    - message : String
+    - createdAt : LocalDateTime
+    - resolvedAt : LocalDateTime
+    + {abstract} getRequestType() : RequestType
+    + {abstract} getSummary() : String
+    + describe() : String
+    + {static} newInstance(type : RequestType) : WorkRequest
+  }
+  class PatientAssignmentRequest
+  class LabTestRequest {
+    - testType : String
+    - priority : String
+    - resultText : String
+  }
+  class TestResultReport {
+    - testType : String
+    - resultText : String
+    - labTestRequestId : Integer
+  }
+  class EquipmentRequest {
+    - itemName : String
+    - quantity : int
+  }
+
+  enum RoleType {
+    HOSPITAL_ADMIN
+    DOCTOR
+    LAB_ADMIN
+    LAB_TECHNICIAN
+  }
+  enum RequestType {
+    PATIENT_ASSIGNMENT
+    LAB_TEST
+    TEST_RESULT
+    EQUIPMENT
+  }
+  enum RequestStatus {
+    PENDING
+    ACCEPTED
+    IN_PROGRESS
+    COMPLETED
+    REJECTED
+  }
+  enum EnterpriseType {
+    HOSPITAL
+    LAB
+  }
+}
+
+package "dao" {
+  interface "GenericDAO<T>" as GenericDAO {
+    + create(entity : T) : int
+    + findById(id : int) : T
+    + findAll() : List<T>
+    + update(entity : T) : void
+    + delete(id : int) : void
+  }
+  class UserAccountDAO {
+    + authenticate(username, password) : UserAccount
+  }
+  class PatientDAO {
+    + findByHospital(id : int) : List<Patient>
+    + findByDoctor(id : int) : List<Patient>
+  }
+  class WorkRequestDAO {
+    + findQueue(...) : List<WorkRequest>
+    + claim(requestId, userId) : boolean
+    + acceptPatientAssignment(request, doctorId) : void
+    + completeLabTest(test, report) : void
+  }
+  class EnterpriseDAO {
+    + findAll() : List<Enterprise>
+  }
+  class DBConnection {
+    + {static} getConnection() : Connection
+  }
+}
+
+' ---- inheritance
+Enterprise <|-- Hospital
+Enterprise <|-- Lab
+Organization <|-- AdministrationOrganization
+Organization <|-- DoctorOrganization
+Organization <|-- LabTestingOrganization
+Role <|-- HospitalAdminRole
+Role <|-- DoctorRole
+Role <|-- LabAdminRole
+Role <|-- LabTechnicianRole
+WorkRequest <|-- PatientAssignmentRequest
+WorkRequest <|-- LabTestRequest
+WorkRequest <|-- TestResultReport
+WorkRequest <|-- EquipmentRequest
+
+' ---- interface implementation
+GenericDAO <|.. UserAccountDAO
+GenericDAO <|.. PatientDAO
+GenericDAO <|.. WorkRequestDAO
+
+' ---- associations
+EcoSystem "1" o-- "*" Enterprise : contains
+Enterprise "1" *-- "*" Organization : has
+UserAccount "*" --> "1" Role : plays
+UserAccount "*" --> "1" Enterprise : works at
+Patient "*" --> "0..1" UserAccount : assigned doctor
+WorkRequest "*" --> "1" UserAccount : sender
+WorkRequest "*" --> "0..1" UserAccount : receiver
+WorkRequest "*" --> "0..1" Patient : about
+WorkRequest --> RequestStatus
+Role ..> RoleType
+Enterprise ..> EnterpriseType
+WorkRequest ..> RequestType
+
+' ---- data access
+EcoSystem ..> EnterpriseDAO : loads with
+UserAccountDAO ..> DBConnection
+PatientDAO ..> DBConnection
+WorkRequestDAO ..> DBConnection
+EnterpriseDAO ..> DBConnection
+@enduml
