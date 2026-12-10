@@ -27,7 +27,8 @@ All data is stored in a **MySQL** database that runs in **Docker** and is access
 12. [Lab topics covered](#12-lab-topics-covered)
 13. [GitHub workflow](#13-github-workflow)
 14. [Requirement checklist](#14-requirement-checklist)
-15. [Future improvements](#15-future-improvements)
+15. [Presentation outline](#15-presentation-outline)
+16. [Future improvements](#16-future-improvements)
 
 ---
 
@@ -401,7 +402,25 @@ Guides: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) · [`docs/PRESENTATION_OU
 | Multiple commits on multiple branches | Section 13 |
 | README with project information and setup | This file |
 
-## 15. Future improvements
+## 15. Presentation outline
+
+Full version: [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md).
+
+| # | Slide | Content |
+|---|---|---|
+| 1 | Title | CareBridge: Hospital & Lab Network, presenter, course, date |
+| 2 | Problem | Paper, phone and fax between doctors and labs: lost orders, slow results, no visibility |
+| 3 | Solution | One platform where every hand-off is a tracked work request with a status |
+| 4 | Players and their contributions | Hospital (patients, doctors, decisions) and labs (equipment, specialists, results); why neither can deliver the value alone |
+| 5 | Roles | Hospital Admin and Lab Admin (admin), Doctor and Lab Technician (normal users) |
+| 6 | Work requests | The 4 requests, with the 2 cross-enterprise ones highlighted |
+| 7 | Use case diagram | Actors, use cases and the work request arrows (section 6) |
+| 8 | Class diagram | Abstract classes, inheritance, polymorphism (`createWorkArea`), `GenericDAO<T>` (section 6) |
+| 9 | Data model | The 4 tables and the ER diagram; `work_request` stores all request types (section 7) |
+| 10 | Technology | Java Swing, MySQL 8 in Docker, JDBC, Maven, Git and GitHub |
+| 11 | Implementation highlights | Transactions, safe shared queue, validation, no-crash error handling (section 8) |
+
+## 16. Future improvements
 
 - A patient portal where patients can see their own results.
 - Email or in-app notifications when a request changes status.
