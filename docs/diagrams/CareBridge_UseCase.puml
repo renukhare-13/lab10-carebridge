@@ -1,0 +1,83 @@
+@startuml CareBridge_UseCase
+title CareBridge - Use Case Diagram
+
+left to right direction
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName Arial
+skinparam actorStyle awesome
+skinparam nodesep 18
+skinparam ranksep 70
+skinparam usecase {
+  BackgroundColor White
+  BorderColor #1F2D2E
+  ArrowColor #4A5A5B
+}
+skinparam rectangle {
+  BorderColor #1F2D2E
+}
+
+actor "Hospital Admin\n(admin)" as HA
+actor "Doctor\n(normal user)" as DR
+
+rectangle "CareBridge Health Network" {
+
+  rectangle "Enterprise 1: City General Hospital" #EAF4F4 {
+    usecase "View hospital dashboard" as UC1
+    usecase "Manage patients (CRUD)" as UC2
+    usecase "Manage doctor accounts (CRUD)" as UC3
+    usecase "Assign patient to doctor" as UC4
+    usecase "Accept / reject patient" as UC5
+    usecase "Order lab test" as UC6
+    usecase "Review lab result" as UC7
+    usecase "Cancel pending lab order" as UC8
+  }
+
+  rectangle "Enterprise 2: Diagnostic Lab" #EEF2FA {
+    usecase "Accept test from queue" as UC13
+    usecase "Enter and send result" as UC14
+    usecase "Reject test with reason" as UC15
+    usecase "Request equipment" as UC16
+    usecase "Approve / reject equipment" as UC12
+    usecase "View all lab tests" as UC11
+    usecase "View lab dashboard" as UC10
+    usecase "Manage technician accounts (CRUD)" as UC9
+  }
+}
+
+actor "Lab Technician\n(normal user)" as LT
+actor "Lab Admin\n(admin)" as LA
+
+' ---- hospital actors
+HA --> UC1
+HA --> UC2
+HA --> UC3
+HA --> UC4
+DR --> UC5
+DR --> UC6
+DR --> UC7
+DR --> UC8
+
+' ---- lab actors (use case -> actor keeps them on the right side)
+UC13 <-- LT
+UC14 <-- LT
+UC15 <-- LT
+UC16 <-- LT
+UC12 <-- LA
+UC11 <-- LA
+UC10 <-- LA
+UC9  <-- LA
+
+' ---- work requests (dashed). Red = between the two enterprises
+UC4  .> UC5  : <<WR1 Patient Assignment>>
+UC6  ..> UC13 #C0392B : <<WR2 Lab Test Request>>
+UC7  <.. UC14 #C0392B : <<WR3 Test Result Report>>
+UC16 .> UC12 : <<WR4 Equipment Request>>
+
+legend bottom left
+  Solid line: actor uses the use case
+  Dashed line: work request (WR)
+  Red dashed: work request between the two enterprises
+  All actors sign in first; their role decides which work area opens.
+endlegend
+@enduml
