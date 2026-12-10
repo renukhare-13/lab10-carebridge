@@ -4,17 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.medilink</groupId>
-    <artifactId>medilink</artifactId>
+    <groupId>com.carebridge</groupId>
+    <artifactId>carebridge</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>MediLink - Hospital and Lab Network</name>
+    <name>CareBridge - Hospital and Lab Network</name>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec.mainClass>com.medilink.Main</exec.mainClass>
+        <exec.mainClass>com.carebridge.Main</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -39,7 +39,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.medilink.Main</mainClass>
+                    <mainClass>com.carebridge.Main</mainClass>
                 </configuration>
             </plugin>
             <plugin>
@@ -49,7 +49,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.medilink.Main</mainClass>
+                            <mainClass>com.carebridge.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
